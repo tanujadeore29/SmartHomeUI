@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Home App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Home Screen -->
+  <div class="phone" id="homeScreen">
+    <div class="screen">
+      <div class="title">Home</div>
+      <div class="toggle-list">
+        <div class="toggle-item">
+          <span>Fan</span>
+          <input type="checkbox" onclick="navigateTo('fanScreen')">
+        </div>
+        <div class="toggle-item">
+          <span>Air Conditioner</span>
+          <input type="checkbox" onclick="navigateTo('acScreen')">
+        </div>
+        <div class="toggle-item">
+          <span>Lamp</span>
+          <input type="checkbox" onclick="navigateTo('lampScreen')">
+        </div>
+        <div class="toggle-item">
+          <span>TV</span>
+          <input type="checkbox" onclick="navigateTo('tvScreen')">
+        </div>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <img src="https://cdn-icons-png.flaticon.com/512/1946/1946436.png" alt="Home" onclick="navigateTo('homeScreen')">
+      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="TV" onclick="navigateTo('tvScreen')">
+      <img src="https://cdn-icons-png.flaticon.com/512/3524/3524636.png" alt="Settings" onclick="alert('Settings Clicked!')">
+    </div>
+  </div>
+
+  <!-- Fan Screen -->
+  <div class="phone" id="fanScreen" style="display: none">
+    <div class="screen">
+      <div class="title">Fan</div>
+      <div class="emoji">🌀</div>
+      <input type="range" min="0" max="100" class="slider">
+      <div class="button-row">
+        <button class="on">ON</button>
+        <button class="off">OFF</button>
+      </div>
+    </div>
+    <div class="back" onclick="navigateTo('homeScreen')">← Back</div>
+  </div>
+
+  <!-- AC Screen -->
+  <div class="phone" id="acScreen" style="display: none">
+    <div class="screen">
+      <div class="title">Air Conditioner</div>
+      <div class="emoji">❄️</div>
+      <input type="range" min="16" max="30" class="slider">
+      <div class="button-row">
+        <button class="on">ON</button>
+        <button class="off">OFF</button>
+      </div>
+    </div>
+    <div class="back" onclick="navigateTo('homeScreen')">← Back</div>
+  </div>
+
+  <!-- Lamp Screen -->
+  <div class="phone" id="lampScreen" style="display: none">
+    <div class="screen">
+      <div class="title">Lamp</div>
+      <div class="emoji lamp-light" id="lampLight">💡</div>
+      <input type="range" min="0" max="100" class="slider">
+      <div class="color-picker" onclick="changeLampColor()"></div>
+      <div class="button-row">
+        <button class="on">ON</button>
+        <button class="off">OFF</button>
+      </div>
+    </div>
+    <div class="back" onclick="navigateTo('homeScreen')">← Back</div>
+  </div>
+
+  <!-- TV Screen -->
+  <div class="phone" id="tvScreen" style="display: none">
+    <div class="screen">
+      <div class="title">TV</div>
+      <div class="emoji">📺</div>
+      <input type="range" min="0" max="100" class="slider">
+      <div class="button-row">
+        <button class="on">ON</button>
+        <button class="off">OFF</button>
+      </div>
+    </div>
+    <div class="back" onclick="navigateTo('homeScreen')">← Back</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
